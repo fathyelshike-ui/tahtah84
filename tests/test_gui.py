@@ -1,6 +1,6 @@
 import os, pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-pytest.importorskip("PySide6")
+pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 from PySide6.QtWidgets import QApplication
 from qsboq.gui.app import MainWindow
 from qsboq.model import Project

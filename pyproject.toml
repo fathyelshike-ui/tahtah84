@@ -11,9 +11,13 @@ dependencies = ["openpyxl>=3.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+gui = ["PySide6-Essentials>=6.6"]
 
 [project.scripts]
 qsboq = "qsboq.cli:main"
+
+[project.gui-scripts]
+qsboq-gui = "qsboq.gui.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

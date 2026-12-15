@@ -11,10 +11,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]" pyinstaller
+      - run: pip install -e ".[dev,gui]" pyinstaller
       - run: pytest -q
-      - run: pyinstaller --onefile --name qsboq src/qsboq/cli.py
+      - run: pyinstaller --onefile --windowed --name qsboq-gui --paths src src/qsboq/gui/app.py
+      - run: pyinstaller --onefile --name qsboq --paths src src/qsboq/cli.py
       - uses: actions/upload-artifact@v4
         with:
           name: qsboq-windows
-          path: dist/qsboq.exe
+          path: dist/*.exe

@@ -18,6 +18,12 @@ Project-agnostic. No project data, prices or code values are built in; the user 
 
 Examples are synthetic test data. Real projects are separate JSON files (keep them out of git if private).
 
+## Desktop app
+    pip install -e ".[gui]"
+    qsboq-gui
+Screens: project, element types (user formulas), elements, rebar, BOQ lines, results/verification. Save/Open as JSON, export to Excel.
+Nothing in the code is specific to any project; real projects are entered through the screens.
+
 ## Roadmap
-UI (PySide6), SQLite storage, Excel/CSV import, PDF reports; each phase needs approval.
-Windows exe: Actions > "Build Windows exe" (CLI for now).
+SQLite storage, Excel/CSV import, PDF reports; each phase needs approval.
+Windows exe: Actions > "Build Windows exe" (GUI + CLI).

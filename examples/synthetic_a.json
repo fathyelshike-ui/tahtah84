@@ -1,0 +1,26 @@
+{
+  "name": "Synthetic A (test data, not a real project)",
+  "currency": "XXX",
+  "code_profile": "user-selected",
+  "buildings": [{"name": "B1", "levels": ["L0", "L1"]}],
+  "elements": [
+    {"id": "F1", "type": "box_member", "params": {"b": 1.0, "h": 0.5, "L": 2.0},
+     "count": 4, "material": "G1", "source": "S-01", "status": "Verified"},
+    {"id": "S1", "type": "slab", "params": {"A": 50, "t": 0.2},
+     "material": "G1", "source": "S-02", "status": "Verified"},
+    {"id": "W1", "type": "wall_masonry", "params": {"L": 20, "H": 3, "openings": 6},
+     "source": "A-01", "status": "Verified"}
+  ],
+  "rebar": [
+    {"element_id": "F1", "mark": "R1", "dia_mm": 12, "count": 10, "length_m": 2.0}
+  ],
+  "boq": [
+    {"code": "C-1", "description": "Concrete G1", "unit": "m3",
+     "source": {"aggregate": {"output": "volume", "material": "G1"}},
+     "material_rate": 100, "labor_rate": 20, "status": "Verified"},
+    {"code": "R-1", "description": "Rebar", "unit": "kg", "source": {"rebar_kg": true},
+     "material_rate": 1, "labor_rate": 0.5},
+    {"code": "M-1", "description": "Masonry", "unit": "m2",
+     "source": {"aggregate": {"type": "wall_masonry", "output": "area"}}}
+  ]
+}

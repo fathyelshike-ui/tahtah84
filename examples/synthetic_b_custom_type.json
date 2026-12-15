@@ -1,0 +1,20 @@
+{
+  "name": "Synthetic B (custom element type, different structure)",
+  "currency": "YYY",
+  "code_profile": "user-selected",
+  "element_types": [
+    {"key": "tank_wall", "name": "Circular tank wall", "category": "concrete",
+     "params": ["R", "t", "H"],
+     "outputs": [
+       {"name": "volume", "expr": "pi*((R+t)**2-R**2)*H", "unit": "m3", "waste": 0.02},
+       {"name": "inner_area", "expr": "2*pi*R*H", "unit": "m2"}]}
+  ],
+  "elements": [
+    {"id": "T1", "type": "tank_wall", "params": {"R": 5, "t": 0.3, "H": 4},
+     "material": "G2", "source": "D-7", "status": "Verified"}
+  ],
+  "rebar": [],
+  "boq": [{"code": "T-1", "description": "Tank concrete", "unit": "m3",
+           "source": {"aggregate": {"type": "tank_wall", "output": "volume"}},
+           "material_rate": 10}]
+}

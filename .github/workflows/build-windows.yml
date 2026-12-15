@@ -13,8 +13,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev,gui]" pyinstaller
       - run: pytest -q
-      - run: pyinstaller --onefile --windowed --name qsboq-gui --paths src src/qsboq/gui/app.py
-      - run: pyinstaller --onefile --name qsboq --paths src src/qsboq/cli.py
+      - run: pyinstaller --onefile --windowed --name qsboq-gui --paths src packaging/gui_entry.py
+      - run: pyinstaller --onefile --name qsboq --paths src packaging/cli_entry.py
       - uses: actions/upload-artifact@v4
         with:
           name: qsboq-windows
